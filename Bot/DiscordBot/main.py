@@ -16,6 +16,7 @@ from logging.handlers import RotatingFileHandler
 import discord
 
 import commands
+import memory
 import minecraft
 import news
 import stickers
@@ -186,10 +187,24 @@ async def run() -> None:
             if in_chat_channel and not content.startswith("#"):
                 if content:
                     await commands.chat(message, content)
+                    memory.remember_channel_message(
+                        message.channel.id,
+                        getattr(message.author, "display_name", message.author.name),
+                        content,
+                    )
                 return
 
             if content.startswith("#"):
                 await commands.handle_command(message)
+                return
+
+            # Not a command and not the chat channel: listen quietly so the bot
+            # can follow the conversation when it is mentioned later.
+            memory.remember_channel_message(
+                message.channel.id,
+                getattr(message.author, "display_name", message.author.name),
+                content or ("[sent an image]" if message.attachments else ""),
+            )
         except Exception:
             log.exception("Unhandled error while processing a message")
             try:

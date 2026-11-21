@@ -190,6 +190,23 @@ async def answer(
             system_messages.append({"role": "system", "content": extra})
 
         history = memory.history_for(channel.id, user_id)
+
+        recent = memory.recent_channel_context(channel.id)
+        if recent:
+            known = {entry["content"] for entry in history if entry["role"] == "user"}
+            deduped = [entry for entry in recent if entry["text"] not in known]
+            if deduped:
+                block = "\n".join(f"{e['author']}: {e['text']}" for e in deduped)[-900:]
+                system_messages.append(
+                    {
+                        "role": "system",
+                        "content": (
+                            "Recent messages in this channel that were not "
+                            f"addressed to you (background only):\n{block}"
+                        ),
+                    }
+                )
+
         history.append({"role": "user", "content": prompt})
         messages = system_messages + list(history)
 

@@ -194,3 +194,36 @@ def history_for(channel_id: int, user_id: int) -> Deque[dict[str, str]]:
         history = deque(maxlen=settings.max_history)
         histories[key] = history
     return history
+
+
+# --------------------------------------------------------------------------
+# Passive channel context: messages that were not addressed to the bot
+# --------------------------------------------------------------------------
+
+CHANNEL_CONTEXT_MAX = 15
+CHANNEL_CONTEXT_TTL = 90 * 60  # seconds
+
+channel_context: dict[int, Deque[dict]] = {}
+
+
+def remember_channel_message(channel_id: int, author: str, text: str) -> None:
+    """Keep the last few messages of a channel so the bot can follow along."""
+    if not settings.passive_context:
+        return
+    text = " ".join(text.split())[:300]
+    if not text:
+        return
+    buffer = channel_context.get(channel_id)
+    if buffer is None:
+        buffer = deque(maxlen=CHANNEL_CONTEXT_MAX)
+        channel_context[channel_id] = buffer
+    buffer.append({"author": author, "text": text, "ts": time.time()})
+
+
+def recent_channel_context(channel_id: int, limit: int = 8) -> list[dict]:
+    buffer = channel_context.get(channel_id)
+    if not buffer:
+        return []
+    now = time.time()
+    fresh = [entry for entry in buffer if now - entry["ts"] < CHANNEL_CONTEXT_TTL]
+    return fresh[-limit:]

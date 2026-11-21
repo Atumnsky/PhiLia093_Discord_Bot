@@ -77,8 +77,10 @@ def _shrink(path: str) -> Tuple[io.BytesIO, str]:
         buffer = io.BytesIO()
         if image.mode in ("RGBA", "LA", "P"):
             image.convert("RGBA").save(buffer, format="PNG")
+            buffer.seek(0)  # must rewind, discord.File reads from here
             return buffer, "sticker.png"
         image.convert("RGB").save(buffer, format="JPEG", quality=88)
+        buffer.seek(0)
         return buffer, "sticker.jpg"
     except Exception as exc:  # noqa: BLE001
         log.warning("Could not resize sticker %s: %s", path, exc)
