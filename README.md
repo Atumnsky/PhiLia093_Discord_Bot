@@ -8,9 +8,9 @@ news habit and a Minecraft (Aternos) starter.
 
 | Feature | Service | Cost |
 | --- | --- | --- |
-| Chat / reasoning | DeepSeek `deepseek-flash`, `deepseek-v4-pro` (`#model pro`) | paid, very cheap |
-| Image generation | [Pollinations.ai](https://pollinations.ai) `flux` (default), Aliyun `qwen-image-3.0-pro` for `#imagine hq` | free / paid |
-| Image recognition | Aliyun DashScope `qwen3-vl-plus` (any OpenAI-compatible vision model works) | paid, ~1 cent / image |
+| Chat / reasoning | DeepSeek `deepseek-flash` (DeepSeek-V4.1-Flash), `deepseek-v4-pro` (DeepSeek-V4-Pro, `#model pro`) | paid, very cheap |
+| Image generation | [Pollinations.ai](https://pollinations.ai) `flux` (default), Aliyun `qwen-image-3.0-pro` for `#imagine hq` and `#edit` | free / paid |
+| Image recognition | Aliyun DashScope `qwen3.8-omni-flash` (any OpenAI-compatible vision model works) | paid, ~1 cent / image |
 | Web search | Tavily (free tier 1000 credits/month), keyless DuckDuckGo fallback | free / paid |
 | Knowledge base | ChromaDB + local ONNX MiniLM embeddings (no torch, no API) | free |
 | Daily news | one search + one short reply per day | ~free |

@@ -1,6 +1,6 @@
 """Image understanding through any OpenAI-compatible vision endpoint.
 
-Default: Aliyun DashScope compatible mode with qwen3-vl-plus.
+Default: Aliyun DashScope compatible mode with qwen3.8-omni-flash.
 Any provider exposing /chat/completions works via VISION_BASE_URL/VISION_MODEL.
 """
 
